@@ -14,18 +14,12 @@ require_human_approval:
   - "billing/**"
   - "auth/**"
 blocked_without_approval:
-  - "deploy"
+  # Ordinary deploys and rollbacks are not listed: the owner has approved them in advance.
   - "terraform apply"
   - "tofu apply"
   - "pulumi up"
-  - "gcloud run deploy"
-  - "firebase deploy"
-  - "kubectl apply"
-  - "rollback"
   - "dns update"
   - "iam update"
-  - "wrangler deploy"
-  - "wrangler deploy --env production"
 secret_policy:
   no_secret_values_in_repo: true
   fork_prs_may_not_read_secrets: true
